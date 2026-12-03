@@ -11,7 +11,7 @@ PROTO=1.1.3	# the Venus protocol that commit builds with (its subprojects/venus-
 G=https://gitlab.freedesktop.org/virgl
 W=${W:-$HOME/w/virglrenderer}; mkdir -p "$W"; cd "$W"
 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq build-essential meson ninja-build pkg-config libdrm-dev \
-  libepoxy-dev libvulkan-dev libgbm-dev libegl-dev python3-yaml >/dev/null
+  libepoxy-dev libvulkan-dev libgbm-dev libegl-dev python3-yaml python3-mako >/dev/null
 # (under another name until it is whole: an error page or a transfer cut short is not the tarball of the next run)
 get() { [ -f "$1" ] || { curl -fsSLo "$1.part" "$2"; mv "$1.part" "$1"; }; }
 get virglrenderer-$V.tar.gz $G/virglrenderer/-/archive/$V/virglrenderer-$V.tar.gz
